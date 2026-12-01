@@ -66,7 +66,8 @@ Future<String> prepareERC20Transaction(
   required String contractAddress,
   required int chainId,
   TransactionPriority? priority,
-  int? gasPrice,
+  BigInt? gasPrice,
+  BigInt? maxGas,
 }) {
   final transaction = Transaction(
     from: currentAccount.address,
@@ -75,8 +76,8 @@ Future<String> prepareERC20Transaction(
         ? EtherAmount.fromInt(EtherUnit.gwei, priority.tip)
         : null,
     value: EtherAmount.zero(),
-    gasPrice:
-        gasPrice != null ? EtherAmount.fromInt(EtherUnit.wei, gasPrice) : null,
+    gasPrice: gasPrice != null ? EtherAmount.inWei(gasPrice) : null,
+    maxGas: maxGas?.toInt(),
   );
 
   final erc20 = ERC20(
@@ -90,5 +91,29 @@ Future<String> prepareERC20Transaction(
     amount,
     credentials: currentAccount,
     transaction: transaction,
+  );
+}
+
+/// Estimates the gas of an ERC-20 `transfer` from [sender] to [receiveAddress].
+Future<BigInt> estimateERC20TransferGas(
+  Web3Client client, {
+  required EthereumAddress sender,
+  required String receiveAddress,
+  required BigInt amount,
+  required String contractAddress,
+  required int chainId,
+}) {
+  final erc20 = ERC20(
+    client: client,
+    address: EthereumAddress.fromHex(contractAddress),
+    chainId: chainId,
+  );
+
+  return client.estimateGas(
+    sender: sender,
+    to: erc20.self.address,
+    data: erc20.self
+        .function('transfer')
+        .encodeCall([EthereumAddress.fromHex(receiveAddress), amount]),
   );
 }
