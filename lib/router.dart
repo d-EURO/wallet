@@ -22,7 +22,6 @@ import 'package:deuro_wallet/screens/swap/swap_page.dart';
 import 'package:deuro_wallet/screens/transaction_sent/transaction_sent_page.dart';
 import 'package:deuro_wallet/screens/web_view/web_view_page.dart';
 import 'package:deuro_wallet/screens/welcome/welcome_page.dart';
-import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 
 import 'generated/i18n.dart';
