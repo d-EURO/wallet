@@ -1,6 +1,5 @@
 import 'package:deuro_wallet/generated/i18n.dart';
 import 'package:deuro_wallet/packages/utils/format_fixed.dart';
-import 'package:deuro_wallet/screens/send/bloc/gas_fee_cubit.dart';
 import 'package:deuro_wallet/screens/send_invoice/bloc/expiry_cubit.dart';
 import 'package:deuro_wallet/screens/send_invoice/bloc/send_invoice_bloc.dart';
 import 'package:deuro_wallet/styles/colors.dart';
@@ -23,10 +22,8 @@ class SendInvoiceView extends StatelessWidget {
     context.pop();
   }
 
-  void _onConfirm(BuildContext context) {
-    context.read<SendInvoiceBloc>().add(SendSubmitted());
-    context.pop();
-  }
+  void _onConfirm(BuildContext context) =>
+      context.read<SendInvoiceBloc>().add(SendSubmitted());
 
   @override
   Widget build(BuildContext context) => Scaffold(
@@ -75,15 +72,22 @@ class SendInvoiceView extends StatelessWidget {
                   blockchain: sendState.blockchain,
                   padding: _kPadding,
                 ),
-                BlocBuilder<GasFeeCubit, GasFeeState>(
-                  bloc: context.read<SendInvoiceBloc>().gasFeeCubit,
-                  builder: (context, state) => AmountInfoRow(
+                if (sendState.isFeeTooHigh)
+                  Padding(
+                    padding: _kPadding,
+                    child: Text(
+                      S.of(context).open_crypto_pay_fee_too_high,
+                      style: const TextStyle(color: Colors.red),
+                      textAlign: TextAlign.center,
+                    ),
+                  )
+                else
+                  AmountInfoRow(
                     padding: _kPadding,
                     title: S.of(context).fee,
-                    amountString: state.formatedFee,
+                    amountString: sendState.fee?.formattedTotal ?? '-',
                     currencySymbol: sendState.blockchain.nativeSymbol,
                   ),
-                ),
                 BlocBuilder<ExpiryCubit, ExpiryState>(
                     bloc: context.read<SendInvoiceBloc>().expiryCubit,
                     builder: (context, state) {

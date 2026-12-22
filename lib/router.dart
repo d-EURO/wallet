@@ -1,5 +1,6 @@
 import 'package:deuro_wallet/di.dart';
 import 'package:deuro_wallet/models/blockchain.dart';
+import 'package:deuro_wallet/navigator_key.dart';
 import 'package:deuro_wallet/packages/open_crypto_pay/models.dart';
 import 'package:deuro_wallet/packages/service/app_store.dart';
 import 'package:deuro_wallet/screens/create_wallet/create_wallet_page.dart';
@@ -21,12 +22,11 @@ import 'package:deuro_wallet/screens/swap/swap_page.dart';
 import 'package:deuro_wallet/screens/transaction_sent/transaction_sent_page.dart';
 import 'package:deuro_wallet/screens/web_view/web_view_page.dart';
 import 'package:deuro_wallet/screens/welcome/welcome_page.dart';
-import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 
 import 'generated/i18n.dart';
 
-final navigatorKey = GlobalKey<NavigatorState>();
+export 'package:deuro_wallet/navigator_key.dart';
 
 void setupRouter() {
   getIt.registerSingleton(GoRouter(

@@ -19,3 +19,14 @@ class OpenCryptoPayNotSupportedException extends OpenCryptoPayException {
   @override
   String get message => S.current.open_crypto_pay_not_supported(provider);
 }
+
+class OpenCryptoPayFeeTooHighException extends OpenCryptoPayException {
+  final BigInt requestedGasPrice;
+  final BigInt maxGasPrice;
+
+  OpenCryptoPayFeeTooHighException(
+      {required this.requestedGasPrice, required this.maxGasPrice});
+
+  @override
+  String get message => S.current.open_crypto_pay_fee_too_high;
+}
